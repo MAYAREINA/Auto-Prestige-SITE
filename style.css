@@ -1,0 +1,334 @@
+:root {
+    --primary: #ff4d00;
+    --dark: #0a0c10;
+    --gray: #1a1d24;
+    --light: #f4f7f6;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--light); color: var(--dark); scroll-behavior: smooth; }
+
+/* NAVBAR */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 5%; background: var(--dark); color: white;
+    position: sticky; top: 0; z-index: 1000; min-height: 90px;
+}
+.logo-container { display: flex; align-items: center; gap: 10px; }
+.nav-logo { height: 65px; width: auto; object-fit: contain; }
+.logo-text { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; }
+.logo-text span { color: var(--primary); }
+
+.nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+.nav-links a { text-decoration: none; color: white; font-size: 14px; }
+.btn-contact { background: var(--primary); padding: 8px 18px; border-radius: 4px; font-weight: 600; }
+
+/* HERO */
+.hero {
+    height: 40vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/hero_car.jpg');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+}
+.hero h1 { font-family: 'Orbitron', sans-serif; font-size: 32px; }
+
+/* FILTRES */
+.filter-wrapper { background: var(--white); padding: 25px 5%; display: flex; flex-direction: column; gap: 15px; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.filter-group { text-align: center; }
+.filter-group p { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #666; }
+.filter-buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+.filter-btn {
+    padding: 6px 16px; border: 1px solid #ddd; background: none;
+    cursor: pointer; border-radius: 20px; font-size: 12px; font-weight: 600; transition: 0.3s;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+/* GRILLE */
+.container { padding: 40px 5%; }
+.car-section { margin-bottom: 50px; }
+.section-title { font-family: 'Orbitron', sans-serif; font-size: 24px; margin-bottom: 30px; text-align: center; }
+
+.car-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+}
+
+.car-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); transition: 0.3s; }
+.car-card.hide { display: none; }
+
+.car-img-container { height: 190px; position: relative; }
+.car-img { width: 100%; height: 100%; object-fit: cover; }
+
+.tag-sale, .tag-rent { position: absolute; top: 10px; left: 10px; color: white; padding: 4px 10px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+.tag-sale { background: var(--primary); }
+.tag-rent { background: #007bff; }
+
+.car-info { padding: 18px; text-align: center; }
+.car-info h3 { font-size: 17px; margin-bottom: 5px; }
+.car-info p { color: #777; font-size: 12px; margin-bottom: 12px; }
+.price { font-size: 19px; font-weight: 700; margin-bottom: 15px; }
+.price span { font-size: 11px; color: #777; }
+
+.btn-wa { display: block; background: var(--dark); color: white; text-decoration: none; padding: 10px; border-radius: 5px; font-weight: 600; font-size: 13px; transition: 0.3s; }
+.btn-wa:hover { background: var(--primary); }
+
+footer { background: var(--dark); color: white; text-align: center; padding: 25px; margin-top: 40px; }
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .car-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .car-img-container { height: 140px; }
+    .car-info h3 { font-size: 14px; }
+}
+/* SECTION TÉMOIGNAGES */
+.reviews-section {
+    padding: 60px 5%;
+    background-color: var(--gray); /* Fond sombre pour trancher */
+    color: white;
+    text-align: center;
+}
+
+.reviews-section .section-title {
+    color: white;
+    margin-bottom: 40px;
+}
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.05); /* Effet verre fumé */
+    padding: 30px;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--primary);
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.review-card p {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.client-info strong {
+    display: block;
+    color: white;
+    font-size: 16px;
+}
+
+.client-info span {
+    font-size: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .reviews-container {
+        grid-template-columns: 1fr; /* 1 seul avis par ligne sur mobile */
+    }
+}
+/* BOUTON WHATSAPP AUTO PRESTIGE */
+.whatsapp-sticky {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-sticky img {
+    width: 35px;
+    height: 35px;
+}
+
+.whatsapp-sticky:hover {
+    transform: scale(1.1);
+}
+
+/* PETITE BULLE D'AIDE (TOOLTIP) */
+.whatsapp-tooltip {
+    position: absolute;
+    right: 75px;
+    background: white;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.whatsapp-sticky:hover .whatsapp-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ANIMATION DE PULSATION */
+@keyframes pulse-wa {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-sticky {
+    animation: pulse-wa 2s infinite;
+}
+
+/* ADAPTATION MOBILE */
+@media (max-width: 600px) {
+    .whatsapp-sticky {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+    .whatsapp-tooltip { display: none; } /* On cache la bulle sur mobile pour gagner de la place */
+}
+/* SECTION CONTACT */
+.contact-section {
+    padding: 80px 8%;
+    background-color: var(--white);
+}
+
+.contact-container {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-info { flex: 1; }
+.contact-info p { color: #666; margin-bottom: 25px; line-height: 1.6; }
+
+.contact-details { list-style: none; }
+.contact-details li { 
+    margin-bottom: 15px; 
+    font-weight: 600; 
+    color: var(--dark); 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+}
+
+.contact-form-box {
+    flex: 1;
+    background: var(--dark);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.input-group { margin-bottom: 20px; }
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #1a1d24;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background: #e64600;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE CONTACT */
+@media (max-width: 850px) {
+    .contact-container { flex-direction: column; text-align: center; }
+    .contact-info { margin-bottom: 30px; }
+    .contact-details li { justify-content: center; }
+}
+/* EFFET DE REFLET SUR LE LOGO */
+.logo-container {
+    position: relative;
+    overflow: hidden; /* Pour que le reflet ne dépasse pas du logo */
+    border-radius: 8px; /* Optionnel, pour adoucir les bords si besoin */
+}
+
+.nav-logo {
+    display: block;
+    transition: transform 0.3s ease; /* Petit effet de zoom au survol */
+}
+
+/* Le reflet lui-même */
+.logo-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%; /* Commence en dehors du logo à gauche */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg); /* Inclinaison pour un effet plus naturel */
+    transition: left 0.6s ease-in-out; /* Durée du reflet */
+}
+
+/* Déclenchement au survol du container */
+.logo-container:hover .nav-logo {
+    transform: scale(1.05); /* Léger zoom */
+}
+
+.logo-container:hover::after {
+    left: 150%; /* Passe à travers le logo vers la droite */
+}
